@@ -21,6 +21,7 @@ class LLMProvider(str, Enum):
     BEDROCK = "bedrock"
     VERTEX = "vertex"
     DATABRICKS = "databricks"
+    AICORE = "aicore"
     QWEN = "qwen"
     MINIMAX = "minimax"
     MOONSHOT = "moonshot"
@@ -89,6 +90,18 @@ PROVIDER_AUTH: dict[LLMProvider, ProviderAuthConfig] = {
         alternative_env_vars=("DATABRICKS_CLIENT_ID", "DATABRICKS_CLIENT_SECRET"),
         hint="Optional — set client_id and client_secret instead to sign in with a service principal",
         requires_base_url=True,
+    ),
+    LLMProvider.AICORE: ProviderAuthConfig(
+        env_var="AICORE_CLIENT_SECRET",
+        api_key="none",
+        base_url_env_var="AICORE_BASE_URL",
+        alternative_env_vars=(
+            "AICORE_AUTH_URL",
+            "AICORE_CLIENT_ID",
+            "AICORE_CLIENT_SECRET",
+            "AICORE_RESOURCE_GROUP",
+        ),
+        hint="Uses inline fields, AICORE_* env vars, or ~/.aicore/config.json",
     ),
     LLMProvider.QWEN: ProviderAuthConfig(
         env_var="DASHSCOPE_API_KEY",
@@ -164,6 +177,10 @@ PROVIDER_ALIASES: dict[str, LLMProvider] = {
     "openai-compatible": LLMProvider.OPENAI_COMPATIBLE,
     "openai_compatible": LLMProvider.OPENAI_COMPATIBLE,
     "openaicompatible": LLMProvider.OPENAI_COMPATIBLE,
+    "ai-core": LLMProvider.AICORE,
+    "ai_core": LLMProvider.AICORE,
+    "sap-ai-core": LLMProvider.AICORE,
+    "sap_ai_core": LLMProvider.AICORE,
 }
 
 
@@ -282,8 +299,12 @@ class ProviderConfig(BaseModel):
     gcp_location: str | None = Field(default=None, description="GCP location (only for Vertex)")
     service_account_json: str | None = Field(default=None, description="Service account JSON (only for Vertex)")
     key_file: str | None = Field(default=None, description="Path to service account key file (only for Vertex)")
-    client_id: str | None = Field(default=None, description="Service principal client ID (only for Databricks)")
-    client_secret: str | None = Field(default=None, description="Service principal client secret (only for Databricks)")
+    client_id: str | None = Field(default=None, description="OAuth client ID (for Databricks and SAP AI Core)")
+    client_secret: str | None = Field(default=None, description="OAuth client secret (for Databricks and SAP AI Core)")
+    auth_url: str | None = Field(default=None, description="OAuth token URL (only for SAP AI Core)")
+    resource_group: str | None = Field(
+        default=None, description="Resource group (only for SAP AI Core, defaults to 'default')"
+    )
     models: list[ModelConfig] = Field(
         default_factory=list, description="The models to expose for this provider, in display order"
     )
@@ -377,6 +398,7 @@ class ProviderConfig(BaseModel):
             questionary.Choice("AWS Bedrock (Claude, Nova, etc)", value="bedrock"),
             questionary.Choice("Google Vertex AI (Claude, Gemini)", value="vertex"),
             questionary.Choice("Databricks Model Serving (AI Gateway)", value="databricks"),
+            questionary.Choice("SAP AI Core (Generative AI Hub)", value="aicore"),
             questionary.Choice("Qwen (Alibaba Cloud Model Studio)", value="qwen"),
             questionary.Choice("MiniMax", value="minimax"),
             questionary.Choice("Moonshot (Kimi)", value="moonshot"),
@@ -404,6 +426,8 @@ class ProviderConfig(BaseModel):
 
         if LLMProvider(llm_provider) is LLMProvider.DATABRICKS:
             return cls.prompt_databricks_config()
+        if LLMProvider(llm_provider) is LLMProvider.AICORE:
+            return cls.prompt_aicore_config()
         if LLMProvider(llm_provider) is NAMED_PROVIDER:
             name = ask_provider_name()
             base_url = ask_text(
@@ -509,6 +533,49 @@ class ProviderConfig(BaseModel):
         answer = ask_text("Serving endpoints to use as models (comma separated):", required_field=True) or ""
         endpoint_ids = dict.fromkeys(endpoint.strip() for endpoint in answer.split(",") if endpoint.strip())
         config.models = [ModelConfig(id=endpoint_id) for endpoint_id in endpoint_ids]
+        return config
+
+    @classmethod
+    def prompt_aicore_config(cls) -> "ProviderConfig":
+        """Prompt for SAP AI Core credentials (or defer to env / ~/.aicore/config.json) and deployed models."""
+        from nao_core.config.llm.aicore import list_deployments
+
+        use_inline = ask_confirm(
+            "Enter SAP AI Core credentials inline? (No uses AICORE_* env vars or ~/.aicore/config.json)",
+            default=True,
+        )
+        base_url = auth_url = client_id = client_secret = resource_group = None
+        if use_inline:
+            base_url = ask_text(
+                "Enter AICORE_BASE_URL (e.g. https://api.ai.prod.eu-central-1.aws.ml.hana.ondemand.com/v2):",
+                required_field=True,
+            )
+            auth_url = ask_text(
+                "Enter AICORE_AUTH_URL (e.g. https://<subdomain>.authentication.<region>.hana.ondemand.com/oauth/token):",
+                required_field=True,
+            )
+            client_id = ask_text("Enter AICORE_CLIENT_ID:", required_field=True)
+            client_secret = ask_text("Enter AICORE_CLIENT_SECRET:", password=True, required_field=True)
+            resource_group = ask_text("Enter AICORE_RESOURCE_GROUP:", default="default") or "default"
+
+        config = cls(
+            provider=LLMProvider.AICORE,
+            base_url=base_url,
+            auth_url=auth_url,
+            client_id=client_id,
+            client_secret=client_secret,
+            resource_group=resource_group,
+        )
+        try:
+            models = list_deployments(config)
+            UI.info("Deployed models available in SAP AI Core:")
+            UI.bullets(models or ["(none)"])
+        except Exception as error:
+            UI.warn(f"Could not list SAP AI Core deployments: {error}")
+
+        answer = ask_text("Deployed model names to use (comma separated):", required_field=True) or ""
+        model_ids = dict.fromkeys(model_id.strip() for model_id in answer.split(",") if model_id.strip())
+        config.models = [ModelConfig(id=model_id) for model_id in model_ids]
         return config
 
 

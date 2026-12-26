@@ -15,6 +15,7 @@ from nao_core.config.llm import (
     LLMConfig,
     LLMProvider,
     ProviderConfig,
+    aicore,
     databricks,
 )
 
@@ -150,6 +151,8 @@ class TemplateEngine:
         try:
             if llm_config.provider == LLMProvider.DATABRICKS:
                 return self._complete_openai_chat(self._databricks_client(), model, prompt_text)
+            if llm_config.provider == LLMProvider.AICORE:
+                return aicore.generate_completion(llm_config, model, prompt_text)
             if self.llm_config.provider in OPENAI_COMPATIBLE_PROVIDERS:
                 return self._generate_openai_compatible(model, prompt_text)
             if self.llm_config.provider == LLMProvider.ANTHROPIC:

@@ -281,7 +281,7 @@ async function readBarChart(page: Page) {
 				.sort((left, right) => left.getBBox().x - right.getBBox().x)
 				.map((bar) => bar.getBBox().height);
 		let heights = readHeights();
-		for (let settledFrames = 0; settledFrames < 10; ) {
+		for (let settledFrames = 0; settledFrames < 10;) {
 			await new Promise(requestAnimationFrame);
 			const next = readHeights();
 			settledFrames = next.join() === heights.join() ? settledFrames + 1 : 0;

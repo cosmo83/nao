@@ -40,6 +40,7 @@ _EXTRAS: dict[str, list[str]] = {
     "mistral": ["mistralai"],
     "gemini": ["google.genai"],
     "ollama": ["ollama"],
+    "aicore": ["ai_core_sdk", "gen_ai_hub"],
     # Integrations
     "notion": ["notion_client", "notion2md"],
     "confluence": ["markdownify"],
@@ -66,6 +67,8 @@ _PROVIDER_ALIASES: dict[str, str] = {
     "ducklake": "duckdb",
     # Starburst is a Trino distribution and uses the trino extra/backend.
     "starburst": "trino",
+    # ABAP SQL connects via ODBC and reuses the MSSQL Ibis backend.
+    "abapsql": "mssql",
 }
 
 # LLM providers named like a database backend, whose extra differs from that backend's.

@@ -976,6 +976,27 @@ export const PROVIDER_META: ProviderMetaMap = {
 		summaryModelId: '',
 		models: [],
 	},
+	aicore: {
+		auth: {
+			apiKey: 'none',
+			alternativeEnvVars: [['AICORE_BASE_URL', 'AICORE_AUTH_URL', 'AICORE_CLIENT_ID', 'AICORE_CLIENT_SECRET']],
+			extraFields: [
+				{ name: 'authUrl', label: 'OAuth Token URL', envVar: 'AICORE_AUTH_URL' },
+				{ name: 'clientId', label: 'Client ID', envVar: 'AICORE_CLIENT_ID' },
+				{ name: 'clientSecret', label: 'Client Secret', envVar: 'AICORE_CLIENT_SECRET', secret: true },
+				{ name: 'resourceGroup', label: 'Resource Group', envVar: 'AICORE_RESOURCE_GROUP' },
+			],
+		},
+		baseUrlEnvVar: 'AICORE_BASE_URL',
+		baseUrlField: {
+			label: 'AI API Base URL',
+			placeholder: 'https://api.ai.prod.us-east-1.aws.ml.hana.ondemand.com/v2',
+			description: 'The SAP AI Core API base URL (from AI_API_URL in the service key, ending in /v2).',
+		},
+		extractorModelId: '',
+		summaryModelId: '',
+		models: [],
+	},
 	qwen: {
 		auth: {
 			apiKey: 'required',
@@ -1196,6 +1217,7 @@ export function getModelCapabilities(provider: LlmProvider, modelId: string): Mo
 		case 'meta':
 			return META_CUSTOM;
 		case 'databricks':
+		case 'aicore':
 		case 'requesty':
 		case 'openaiCompatible':
 			return OPENAI_COMPATIBLE_CUSTOM;

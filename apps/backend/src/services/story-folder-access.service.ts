@@ -16,9 +16,7 @@ type FolderAccessPerson = {
 };
 
 type FolderAccess =
-	| { kind: 'private' }
-	| { kind: 'project'; memberCount: number }
-	| { kind: 'groups'; people: FolderAccessPerson[] };
+	{ kind: 'private' } | { kind: 'project'; memberCount: number } | { kind: 'groups'; people: FolderAccessPerson[] };
 
 /** Who sees a folder and its stories, each with why: their groups or being admin. */
 export async function getFolderAccess(folder: DBStoryFolder): Promise<FolderAccess> {

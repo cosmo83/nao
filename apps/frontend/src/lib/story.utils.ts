@@ -3,8 +3,7 @@ import { story as storyTool } from '@nao/shared/tools';
 import type { UIMessage, UIToolPart } from '@nao/backend/chat';
 
 export type PendingStoryBlock =
-	| { type: 'chart' | 'table' | 'map' }
-	| { type: 'grid'; cols: number; widths: number[] | null };
+	{ type: 'chart' | 'table' | 'map' } | { type: 'grid'; cols: number; widths: number[] | null };
 
 export interface StorySummary {
 	id: string;

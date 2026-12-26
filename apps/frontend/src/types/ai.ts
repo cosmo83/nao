@@ -32,12 +32,7 @@ export type WorkFoldPart = { type: 'work-fold'; parts: GroupablePart[]; endsWith
 
 /** Union of regular message parts and tool groups */
 export type GroupedMessagePart =
-	| UIMessagePart
-	| ToolGroupPart
-	| QueryGroupPart
-	| StoryStatusPart
-	| StoryQueryGroupPart
-	| WorkFoldPart;
+	UIMessagePart | ToolGroupPart | QueryGroupPart | StoryStatusPart | StoryQueryGroupPart | WorkFoldPart;
 
 /** A group of user and assistant messages. */
 export interface MessageGroup {

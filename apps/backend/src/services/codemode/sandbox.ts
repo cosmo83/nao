@@ -39,8 +39,7 @@ interface CodemodeOutcome {
 }
 
 export type CodemodeResult =
-	| (CodemodeOutcome & { ok: true; value: unknown })
-	| (CodemodeOutcome & { ok: false; error: CodemodeError });
+	(CodemodeOutcome & { ok: true; value: unknown }) | (CodemodeOutcome & { ok: false; error: CodemodeError });
 
 export interface CodemodeLimits {
 	timeoutMs: number;

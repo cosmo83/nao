@@ -15,8 +15,7 @@ export interface OidcGroupNaoGroupMapping {
 }
 
 export type OidcGroupNaoGroupMappingParseResult =
-	| { status: 'valid'; mappings: OidcGroupNaoGroupMapping[] }
-	| { status: 'invalid'; problem: string };
+	{ status: 'valid'; mappings: OidcGroupNaoGroupMapping[] } | { status: 'invalid'; problem: string };
 
 export interface EntraGroupNaoGroupMapping {
 	entraGroupId: string;
@@ -25,12 +24,10 @@ export interface EntraGroupNaoGroupMapping {
 }
 
 export type EntraGroupNaoGroupMappingParseResult =
-	| { status: 'valid'; mappings: EntraGroupNaoGroupMapping[] }
-	| { status: 'invalid'; problem: string };
+	{ status: 'valid'; mappings: EntraGroupNaoGroupMapping[] } | { status: 'invalid'; problem: string };
 
 export type EntraGroupOrganizationRoleMappingParseResult =
-	| { status: 'valid'; mapping: Map<string, OrgRole> }
-	| { status: 'invalid'; problem: string };
+	{ status: 'valid'; mapping: Map<string, OrgRole> } | { status: 'invalid'; problem: string };
 
 export function parseOidcGroupNaoGroupMapping(raw: string | undefined): OidcGroupNaoGroupMappingParseResult {
 	if (!raw?.trim()) {

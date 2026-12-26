@@ -842,7 +842,7 @@ function blobToBase64(blob: Blob): Promise<string> {
 /** Group messages into user and response (assistant) messages. */
 export const groupMessages = (messages: UIMessage[]): MessageGroup[] => {
 	const groups: MessageGroup[] = [];
-	for (let i = 0; i < messages.length; ) {
+	for (let i = 0; i < messages.length;) {
 		const msg = messages[i++];
 		if (msg.role !== 'user') {
 			const lastGroup = groups.at(-1);

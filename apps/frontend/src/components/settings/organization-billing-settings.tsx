@@ -39,8 +39,7 @@ import {
 const TAB_ID_BASE = 'organization-billing';
 
 type BillingDialog =
-	| { kind: 'change'; plan: CloudPlanOffer; checkout: boolean; adjustSeats?: boolean }
-	| { kind: 'free' };
+	{ kind: 'change'; plan: CloudPlanOffer; checkout: boolean; adjustSeats?: boolean } | { kind: 'free' };
 
 export function OrganizationBillingSettings({
 	search,

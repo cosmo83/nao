@@ -28,6 +28,7 @@ if TYPE_CHECKING:
 class DatabaseType(str, Enum):
     """Supported database types."""
 
+    ABAPSQL = "abapsql"
     ATHENA = "athena"
     BIGQUERY = "bigquery"
     CLICKHOUSE = "clickhouse"
@@ -50,6 +51,7 @@ class DatabaseType(str, Enum):
     def _label(cls, db_type: "DatabaseType") -> str:
         """Human-readable label for interactive prompts."""
         labels = {
+            cls.ABAPSQL: "ABAP SQL",
             cls.BIGQUERY: "BigQuery",
             cls.DUCKDB: "DuckDB",
             cls.DUCKLAKE: "DuckLake",

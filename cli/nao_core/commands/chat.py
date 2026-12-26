@@ -157,6 +157,8 @@ def build_llm_env(llm: LLMConfig) -> dict[str, str]:
             env.update(_vertex_env(provider_config))
         elif provider_config.provider == LLMProvider.DATABRICKS:
             env.update(_databricks_env(provider_config))
+        elif provider_config.provider == LLMProvider.AICORE:
+            env.update(_aicore_env(provider_config))
 
     return env
 
@@ -193,6 +195,21 @@ def _databricks_env(provider_config: ProviderConfig) -> dict[str, str]:
         env["DATABRICKS_CLIENT_ID"] = provider_config.client_id
     if provider_config.client_secret:
         env["DATABRICKS_CLIENT_SECRET"] = provider_config.client_secret
+    return env
+
+
+def _aicore_env(provider_config: ProviderConfig) -> dict[str, str]:
+    env: dict[str, str] = {}
+    if provider_config.base_url:
+        env["AICORE_BASE_URL"] = provider_config.base_url
+    if provider_config.auth_url:
+        env["AICORE_AUTH_URL"] = provider_config.auth_url
+    if provider_config.client_id:
+        env["AICORE_CLIENT_ID"] = provider_config.client_id
+    if provider_config.client_secret:
+        env["AICORE_CLIENT_SECRET"] = provider_config.client_secret
+    if provider_config.resource_group:
+        env["AICORE_RESOURCE_GROUP"] = provider_config.resource_group
     return env
 
 

@@ -2,6 +2,7 @@ from typing import Annotated, Dict, Type, Union, cast
 
 from pydantic import BaseModel, Discriminator, Tag
 
+from .abapsql import AbapSqlConfig
 from .athena import AthenaConfig
 from .base import DatabaseAccessor, DatabaseConfig, DatabaseTemplate, DatabaseType
 from .bigquery import BigQueryConfig
@@ -27,6 +28,7 @@ from .trino import TrinoConfig
 
 AnyDatabaseConfig = Annotated[
     Union[
+        Annotated[AbapSqlConfig, Tag("abapsql")],
         Annotated[AthenaConfig, Tag("athena")],
         Annotated[BigQueryConfig, Tag("bigquery")],
         Annotated[ClickHouseConfig, Tag("clickhouse")],
@@ -51,6 +53,7 @@ AnyDatabaseConfig = Annotated[
 
 # Mapping of database type to config class
 DATABASE_CONFIG_CLASSES: Dict[DatabaseType, Type[object]] = {
+    DatabaseType.ABAPSQL: AbapSqlConfig,
     DatabaseType.ATHENA: AthenaConfig,
     DatabaseType.BIGQUERY: BigQueryConfig,
     DatabaseType.CLICKHOUSE: ClickHouseConfig,
@@ -86,6 +89,7 @@ def parse_database_config(data: dict) -> AnyDatabaseConfig:
 
 
 __all__ = [
+    "AbapSqlConfig",
     "AnyDatabaseConfig",
     "AthenaConfig",
     "BigQueryConfig",

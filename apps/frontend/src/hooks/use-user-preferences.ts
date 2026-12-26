@@ -24,10 +24,10 @@ export const useUserPreferences = () => {
 			onMutate: async (update) => {
 				await queryClient.cancelQueries({ queryKey: preferencesQueryKey });
 				const previous = queryClient.getQueryData(preferencesQueryKey);
-				queryClient.setQueryData(
-					preferencesQueryKey,
-					(prev: UserPreferences | undefined): UserPreferences => ({ ...prev, ...update }),
-				);
+				queryClient.setQueryData(preferencesQueryKey, (prev: UserPreferences | undefined): UserPreferences => ({
+					...prev,
+					...update,
+				}));
 				return { previous };
 			},
 			onError: (_error, _variables, context) => {

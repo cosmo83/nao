@@ -116,14 +116,11 @@ function dragUnitsFromSelection(selection: BlockSelectionState): DragUnit[] {
 
 	return [
 		...selection.blocks.map((pos): DragUnit => ({ kind: 'block', pos })),
-		...Array.from(
-			columnsByGrid,
-			([gridPos, indices]): DragUnit => ({
-				kind: 'gridColumns',
-				gridPos,
-				indices: Array.from(new Set(indices)).sort((first, second) => first - second),
-			}),
-		),
+		...Array.from(columnsByGrid, ([gridPos, indices]): DragUnit => ({
+			kind: 'gridColumns',
+			gridPos,
+			indices: Array.from(new Set(indices)).sort((first, second) => first - second),
+		})),
 	].sort((first, second) => dragUnitPosition(first) - dragUnitPosition(second));
 }
 

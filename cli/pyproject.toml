@@ -81,6 +81,7 @@ anthropic = ["anthropic>=0.76.0"]
 mistral = ["mistralai>=1.11.1,<2.0.0"]
 gemini = ["google-genai>=1.61.0"]
 ollama = ["ollama>=0.4.0"]
+aicore = ["sap-ai-sdk-gen>=6.0.0"]
 
 # Integrations
 # Pinned below their next major: nao calls Views endpoints absent from notion-client and

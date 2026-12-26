@@ -2,15 +2,7 @@ import path from 'node:path';
 
 export type ContextGraphNodeType = 'file' | 'folder' | 'table';
 export type ContextGraphEdgeKind =
-	| 'path'
-	| 'pattern'
-	| 'name'
-	| 'contains'
-	| 'bundles'
-	| 'ref'
-	| 'mention'
-	| 'uses'
-	| 'defines';
+	'path' | 'pattern' | 'name' | 'contains' | 'bundles' | 'ref' | 'mention' | 'uses' | 'defines';
 export type ContextUsageSignal = 'read' | 'list' | 'grep' | 'search' | 'skill' | 'sql' | 'chats';
 
 export interface ContextGraphNode {

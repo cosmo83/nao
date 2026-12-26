@@ -31,6 +31,7 @@ import type {
 	ReasoningEffort,
 	ThinkingDisplay,
 } from '../types/llm';
+import { toAiCoreServingSettings } from './aicore';
 import { withProgressUpdates } from './anthropic-progress-updates';
 import { toDatabricksServingSettings } from './databricks';
 import {
@@ -176,6 +177,11 @@ export const LLM_PROVIDERS: LlmProvidersType = {
 		...PROVIDER_META.databricks,
 		create: (settings, modelId) =>
 			createCompatibleModel('databricks', toDatabricksServingSettings(settings), modelId),
+	},
+	aicore: {
+		...PROVIDER_META.aicore,
+		create: (settings, modelId) =>
+			createCompatibleModel('aicore', toAiCoreServingSettings(settings, modelId), modelId),
 	},
 	qwen: {
 		...PROVIDER_META.qwen,
@@ -557,6 +563,7 @@ function resolveThinking(
 		case 'qwen':
 			return resolveQwenThinking(capabilities, settings);
 		case 'databricks':
+		case 'aicore':
 		case 'requesty':
 		case 'openaiCompatible':
 			// The SDK turns this into the `reasoning_effort` field of the OpenAI chat API.

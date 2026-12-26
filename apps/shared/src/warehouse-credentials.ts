@@ -450,12 +450,7 @@ export const WAREHOUSE_SSH_TUNNEL_PROVIDERS: ReadonlySet<WarehouseProvider> = ne
 ]);
 
 export type WarehouseSshTunnelFormKey =
-	| 'sshHost'
-	| 'sshPort'
-	| 'sshUsername'
-	| 'sshPrivateKey'
-	| 'sshPrivateKeyPassphrase'
-	| 'sshHostKey';
+	'sshHost' | 'sshPort' | 'sshUsername' | 'sshPrivateKey' | 'sshPrivateKeyPassphrase' | 'sshHostKey';
 
 export interface WarehouseSshTunnelFieldDefinition {
 	yamlKey: string;

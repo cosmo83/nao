@@ -203,24 +203,20 @@ function listMentionedStories(message: UIMessage): MentionedStoryArtifact[] {
 }
 
 function listUploadedFiles(message: UIMessage): FileArtifact[] {
-	const images = getMessageImages(message).map(
-		({ url, mediaType }, index): FileArtifact => ({
-			path: url,
-			filename: `${IMAGE_NAME}.${mediaType.split('/')[1]}`,
-			origin: 'uploaded',
-			kind: 'image',
-			revealTargetId: getAttachmentRevealTargetId(message.id, 'image', index),
-		}),
-	);
-	const documents = getMessageDocuments(message).map(
-		({ path, filename }, index): FileArtifact => ({
-			path,
-			filename,
-			origin: 'uploaded',
-			kind: 'document',
-			revealTargetId: getAttachmentRevealTargetId(message.id, 'document', index),
-		}),
-	);
+	const images = getMessageImages(message).map(({ url, mediaType }, index): FileArtifact => ({
+		path: url,
+		filename: `${IMAGE_NAME}.${mediaType.split('/')[1]}`,
+		origin: 'uploaded',
+		kind: 'image',
+		revealTargetId: getAttachmentRevealTargetId(message.id, 'image', index),
+	}));
+	const documents = getMessageDocuments(message).map(({ path, filename }, index): FileArtifact => ({
+		path,
+		filename,
+		origin: 'uploaded',
+		kind: 'document',
+		revealTargetId: getAttachmentRevealTargetId(message.id, 'document', index),
+	}));
 	return [...images, ...documents];
 }
 
@@ -228,15 +224,13 @@ function listWrittenFiles(message: UIMessage): FileArtifact[] {
 	return message.parts.filter(isToolUIPart).flatMap((part) =>
 		listSavedPaths(part)
 			.filter((path) => path.startsWith(STORAGE_PATH_PREFIX))
-			.map(
-				(path): FileArtifact => ({
-					path,
-					filename: path.split('/').pop() ?? path,
-					origin: 'created',
-					kind: 'document',
-					revealTargetId: part.toolCallId,
-				}),
-			),
+			.map((path): FileArtifact => ({
+				path,
+				filename: path.split('/').pop() ?? path,
+				origin: 'created',
+				kind: 'document',
+				revealTargetId: part.toolCallId,
+			})),
 	);
 }
 

@@ -262,13 +262,7 @@ export type OpenAICompatibleOptions = OpenAICompatibleProviderOptions & Record<s
 
 /** Providers served through a plain OpenAI-compatible chat endpoint rather than a dedicated SDK. */
 export type OpenAICompatibleProvider =
-	| 'databricks'
-	| 'qwen'
-	| 'minimax'
-	| 'moonshot'
-	| 'meta'
-	| 'requesty'
-	| 'openaiCompatible';
+	'databricks' | 'aicore' | 'qwen' | 'minimax' | 'moonshot' | 'meta' | 'requesty' | 'openaiCompatible';
 
 /** Map each provider kind to its specific config type */
 export type ProviderConfigMap = {
@@ -283,6 +277,7 @@ export type ProviderConfigMap = {
 	vertex: GoogleGenerativeAIProviderOptions;
 	azure: AzureOpenAIResponsesProviderOptions;
 	databricks: OpenAICompatibleOptions;
+	aicore: OpenAICompatibleOptions;
 	qwen: OpenAICompatibleOptions;
 	minimax: OpenAICompatibleOptions;
 	moonshot: OpenAICompatibleOptions;

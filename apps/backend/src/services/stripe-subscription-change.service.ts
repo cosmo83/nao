@@ -24,8 +24,7 @@ export type CloudSubscriptionChange = {
 };
 
 export type CloudSubscriptionChangeResult =
-	| { status: 'completed' }
-	| { status: 'payment_pending'; hostedInvoiceUrl: string; expiresAt: Date };
+	{ status: 'completed' } | { status: 'payment_pending'; hostedInvoiceUrl: string; expiresAt: Date };
 
 export async function previewCloudSubscriptionChange(change: CloudSubscriptionChange) {
 	const invoice = await getStripeClient().invoices.createPreview({

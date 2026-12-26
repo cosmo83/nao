@@ -447,7 +447,7 @@ function countRunsPerDay(cron: string, now: Date): number {
 /** Cron slots after `after` up to `until`, capped so a every-minute schedule stays cheap. */
 function listCronTicks(cron: string, after: Date, until: Date): Date[] {
 	const ticks: Date[] = [];
-	for (let tick = nextCronTick(cron, after); tick && tick <= until && ticks.length < MAX_CRON_TICKS; ) {
+	for (let tick = nextCronTick(cron, after); tick && tick <= until && ticks.length < MAX_CRON_TICKS;) {
 		ticks.push(tick);
 		tick = nextCronTick(cron, tick);
 	}

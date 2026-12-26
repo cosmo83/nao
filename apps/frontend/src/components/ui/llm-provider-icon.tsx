@@ -1,4 +1,4 @@
-import { Sun } from 'lucide-react';
+import { Cloud, Sun } from 'lucide-react';
 import { providerKind } from '@nao/shared/types';
 import type { LlmProvider } from '@nao/shared/types';
 import AzureIcon from '@/components/icons/azure.svg';
@@ -55,6 +55,8 @@ export function LlmProviderIcon({ provider, baseUrl, className: customClassName 
 			return <AzureIcon className={className} />;
 		case 'databricks':
 			return <DatabricksIcon className={className} />;
+		case 'aicore':
+			return <Cloud className={className} />;
 		case 'qwen':
 			return <QwenIcon className={className} />;
 		case 'minimax':

@@ -28,15 +28,7 @@ type OrganizationWithBillingRow = Awaited<
 >[number];
 
 export type BackofficeBillingState =
-	| 'paying'
-	| 'trialing'
-	| 'past_due'
-	| 'paused'
-	| 'unpaid'
-	| 'incomplete'
-	| 'churned'
-	| 'bypassed'
-	| 'none';
+	'paying' | 'trialing' | 'past_due' | 'paused' | 'unpaid' | 'incomplete' | 'churned' | 'bypassed' | 'none';
 
 /** `freeSeatLimit` is null while cloud billing is disabled, because every organization is then bypassed. */
 export type BillingSummaryContext = {

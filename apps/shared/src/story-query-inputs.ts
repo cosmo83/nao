@@ -13,12 +13,7 @@ import {
  * and `{ contains }` a `LIKE` pattern. `null`, `''` and `[]` leave the filter block out.
  */
 export type StoryQueryFilterValue =
-	| string
-	| number
-	| string[]
-	| { from: string; to: string }
-	| { contains: string }
-	| null;
+	string | number | string[] | { from: string; to: string } | { contains: string } | null;
 
 export type StoryQueryFilters = Record<string, StoryQueryFilterValue>;
 

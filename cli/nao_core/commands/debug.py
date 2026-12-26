@@ -13,6 +13,7 @@ from nao_core.config.llm import (
     PROVIDERS_WITHOUT_MODEL_LIST,
     LLMProvider,
     ProviderConfig,
+    aicore,
     databricks,
 )
 from nao_core.tracking import track_command
@@ -132,6 +133,10 @@ def _check_available_models(llm_config: ProviderConfig) -> Tuple[bool, str]:
     if llm_config.provider is LLMProvider.DATABRICKS:
         endpoints = databricks.list_chat_endpoints(llm_config)
         return True, _connection_message(len(endpoints), _missing_configured_models(llm_config, set(endpoints)))
+
+    if llm_config.provider is LLMProvider.AICORE:
+        deployments = aicore.list_deployments(llm_config)
+        return True, _connection_message(len(deployments), _missing_configured_models(llm_config, set(deployments)))
 
     if llm_config.provider in OPENAI_COMPATIBLE_PROVIDERS:
         return _check_openai_compatible(llm_config)

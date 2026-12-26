@@ -110,8 +110,7 @@ type ManagedProjectUsersTableProps = ProjectUsersProps &
 	};
 
 type ProjectUsersTableProps =
-	| (ProjectUsersProps & { canManage: false })
-	| (ManagedProjectUsersTableProps & { canManage: true });
+	(ProjectUsersProps & { canManage: false }) | (ManagedProjectUsersTableProps & { canManage: true });
 
 export function ProjectUsersTable(props: ProjectUsersTableProps) {
 	if (!props.canManage) {

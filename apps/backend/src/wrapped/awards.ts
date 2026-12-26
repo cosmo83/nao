@@ -95,14 +95,12 @@ const CATEGORIES: AwardCategory[] = [
 		sub: '{n} calls to nao from your other AI tools.',
 		value: (member) => member.measure.signals.mcpCalls + countSource(member, 'mcp'),
 	},
-	...CHANNELS.map(
-		([source, name, title]): AwardCategory => ({
-			title,
-			podium: `${name.replace(/^the /, '')} questions`,
-			sub: `{n} questions asked from ${name}.`,
-			value: (member) => countSource(member, source),
-		}),
-	),
+	...CHANNELS.map(([source, name, title]): AwardCategory => ({
+		title,
+		podium: `${name.replace(/^the /, '')} questions`,
+		sub: `{n} questions asked from ${name}.`,
+		value: (member) => countSource(member, source),
+	})),
 	{
 		title: ['Unbroken', 'streak'],
 		podium: 'streaks',

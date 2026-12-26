@@ -55,6 +55,10 @@ const PROVIDER_ALIASES: Record<string, LlmProviderKind> = {
 	openaicompatible: 'openaiCompatible',
 	'openai-compatible': 'openaiCompatible',
 	openai_compatible: 'openaiCompatible',
+	'ai-core': 'aicore',
+	ai_core: 'aicore',
+	'sap-ai-core': 'aicore',
+	sap_ai_core: 'aicore',
 };
 
 /** Maps the credential keys of nao_config.yaml onto the `credentials` names each provider expects. */
@@ -68,6 +72,12 @@ const CREDENTIAL_KEYS: Partial<Record<LlmProviderKind, Record<string, string>>> 
 	},
 	azure: { resource_name: 'resourceName', api_version: 'apiVersion' },
 	databricks: { client_id: 'clientId', client_secret: 'clientSecret' },
+	aicore: {
+		auth_url: 'authUrl',
+		client_id: 'clientId',
+		client_secret: 'clientSecret',
+		resource_group: 'resourceGroup',
+	},
 };
 
 const SECRET_PATTERN = /\$?\{\{\s*(env|aws|k8s)\(['"]([^'"]+)['"]\)\s*\}\}/g;

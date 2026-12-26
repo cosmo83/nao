@@ -113,15 +113,13 @@ async function executeQueryWithInputs(
 function toSemanticBindings(filterBindings: StoryQueryFilterBindings, inputs: StoryQueryInputs): SemanticStoryBindings {
 	return {
 		parameterValues: inputs.params ?? {},
-		dimensionFilters: Object.entries(filterBindings.specs).map(
-			([filterId, spec]): ParsedFilterBlock => ({
-				id: filterId,
-				label: filterId,
-				filterType: spec.type,
-				valueType: spec.valueType,
-				dimension: filterId,
-			}),
-		),
+		dimensionFilters: Object.entries(filterBindings.specs).map(([filterId, spec]): ParsedFilterBlock => ({
+			id: filterId,
+			label: filterId,
+			filterType: spec.type,
+			valueType: spec.valueType,
+			dimension: filterId,
+		})),
 		selections: filterBindings.selections,
 	};
 }

@@ -123,8 +123,7 @@ export type FolderItem = RouterOutputs['storyFolder']['listTree'][number];
 export type ExplorerEntry = { kind: 'folder'; folder: FolderItem } | { kind: 'story'; story: StoryItem };
 
 export type FavoriteEntry =
-	| { kind: 'story'; story: StoryItem; favoritedAt: Date }
-	| { kind: 'folder'; folder: FolderItem; favoritedAt: Date };
+	{ kind: 'story'; story: StoryItem; favoritedAt: Date } | { kind: 'folder'; folder: FolderItem; favoritedAt: Date };
 
 export type OwnStoryListItem = RouterOutputs['story']['listAll'][number];
 export type StandaloneStoryListItem = RouterOutputs['story']['listStandalone'][number];

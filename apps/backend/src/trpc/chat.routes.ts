@@ -194,8 +194,8 @@ export const chatRoutes = {
 			posthog.capture(ctx.user.id, PostHogEvent.ChatDeleted, { project_id: projectId, chat_id: input.chatId });
 		}),
 
-	listRunning: protectedProcedure.query(
-		({ ctx }): Promise<string[]> => agentStreamService.listRunningChatIds(ctx.user.id),
+	listRunning: protectedProcedure.query(({ ctx }): Promise<string[]> =>
+		agentStreamService.listRunningChatIds(ctx.user.id),
 	),
 
 	stop: protectedProcedure.input(z.object({ chatId: z.string() })).mutation(async ({ input, ctx }): Promise<void> => {
