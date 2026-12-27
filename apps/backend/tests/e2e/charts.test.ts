@@ -234,7 +234,7 @@ async function readDrawnChart(page: Page): Promise<DrawnChart> {
 			};
 		};
 		let drawn = read();
-		for (let settledFrames = 0; settledFrames < 10;) {
+		for (let settledFrames = 0; settledFrames < 10; ) {
 			await new Promise(requestAnimationFrame);
 			const next = read();
 			settledFrames = JSON.stringify(next) === JSON.stringify(drawn) ? settledFrames + 1 : 0;

@@ -212,11 +212,13 @@ function createSlackTools(
 
 	const channels = parseSlackChannels(config.channelId);
 	const deliverableChannels = channels.filter((channel) => getSlackChannelError(channel) === null);
-	const malformedDeliveries = getInvalidSlackChannels(channels).map((channel): SlackChannelDelivery => ({
-		channel,
-		ok: false,
-		error: getSlackChannelError(channel) ?? undefined,
-	}));
+	const malformedDeliveries = getInvalidSlackChannels(channels).map(
+		(channel): SlackChannelDelivery => ({
+			channel,
+			ok: false,
+			error: getSlackChannelError(channel) ?? undefined,
+		}),
+	);
 	const uploadedArtifactsByChannel = new Map<string, Set<string>>();
 	const channelThreadsByHeadlineThreadId = new Map<string, SlackChannelThread[]>();
 

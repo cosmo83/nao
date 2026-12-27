@@ -5,7 +5,10 @@ import type { executeSemanticQuery } from '@nao/shared/tools';
 import { trpc } from '@/main';
 
 export type SemanticQueryFreshness =
-	{ status: 'unknown' } | { status: 'current' } | { status: 'outdated' } | { status: 'broken'; message: string };
+	| { status: 'unknown' }
+	| { status: 'current' }
+	| { status: 'outdated' }
+	| { status: 'broken'; message: string };
 
 export interface SavedSemanticQuery {
 	queryId: string;

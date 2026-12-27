@@ -10,7 +10,9 @@ export const STORIES_MOUNT = 'stories';
 const GLOB_CHARACTERS = /[*?[\]{}()!+@]/;
 
 export type StoryMountPath =
-	{ kind: 'root' } | { kind: 'story'; storyId: string } | { kind: 'file'; storyId: string; filePath: string };
+	| { kind: 'root' }
+	| { kind: 'story'; storyId: string }
+	| { kind: 'file'; storyId: string; filePath: string };
 
 /** True when a virtual path addresses the stories mount: `/stories` or anything below it. */
 export const isStoriesPath = (virtualPath: string | undefined | null): boolean => {

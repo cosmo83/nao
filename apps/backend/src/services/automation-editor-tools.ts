@@ -81,7 +81,12 @@ interface McpServerDefinition {
 }
 
 type McpServerAvailability =
-	'ready' | 'not_discovered' | 'disabled' | 'needs_user_connection' | 'error' | 'not_available';
+	| 'ready'
+	| 'not_discovered'
+	| 'disabled'
+	| 'needs_user_connection'
+	| 'error'
+	| 'not_available';
 
 interface ScheduleSummary {
 	cron: string;

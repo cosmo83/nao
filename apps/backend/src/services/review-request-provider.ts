@@ -8,7 +8,8 @@ import * as gitlab from './gitlab';
 export type InternalRepoProvider = RepoProvider | 'generic';
 
 export type OpenReviewRequestResult =
-	{ kind: 'created'; url: string } | { kind: 'link'; url: string; apiRefused?: boolean };
+	| { kind: 'created'; url: string }
+	| { kind: 'link'; url: string; apiRefused?: boolean };
 
 export interface ReviewRequest {
 	url: string;

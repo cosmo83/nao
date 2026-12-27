@@ -8,7 +8,8 @@ import { trpc } from '@/main';
  * a branch of a synced repository.
  */
 export type ChangesRunSource =
-	{ kind: 'own'; branch: string | null } | { kind: 'upstream'; ref: string; commit: string | null };
+	| { kind: 'own'; branch: string | null }
+	| { kind: 'upstream'; ref: string; commit: string | null };
 
 export interface ChangesRunResult {
 	run: TestRunSummary;

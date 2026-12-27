@@ -120,7 +120,8 @@ const cloudPriceCache = new Map<
 	{ lookupKey: string; productId: string; expiresAt: number; price: Promise<CloudPrice> }
 >();
 let cloudTrialPriceCache:
-	{ lookupKey: string; productId: string; expiresAt: number; price: Promise<CloudTrialPrice> } | undefined;
+	| { lookupKey: string; productId: string; expiresAt: number; price: Promise<CloudTrialPrice> }
+	| undefined;
 let cloudPortalConfiguration: Promise<string> | undefined;
 const subscriptionCurrencyCache = new Map<string, Promise<string>>();
 const priceCurrencyOptionsCache = new Map<string, Promise<Stripe.Price>>();

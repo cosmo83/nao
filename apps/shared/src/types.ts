@@ -699,7 +699,16 @@ export type StoryOrigin =
 
 /** Where a story was first made, told without naming the chat it was made in. */
 export type StoryCreationSource =
-	'chat' | 'mcp' | 'slack' | 'teams' | 'whatsapp' | 'telegram' | 'mattermost' | 'discord' | 'automation' | 'copy';
+	| 'chat'
+	| 'mcp'
+	| 'slack'
+	| 'teams'
+	| 'whatsapp'
+	| 'telegram'
+	| 'mattermost'
+	| 'discord'
+	| 'automation'
+	| 'copy';
 
 export const STORY_FORMATS = ['classic', 'custom'] as const;
 export type StoryFormat = (typeof STORY_FORMATS)[number];

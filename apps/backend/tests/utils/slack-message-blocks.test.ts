@@ -24,7 +24,8 @@ type AnyBlock = { type: string; [key: string]: unknown };
 
 function tableChild(blocks: ReturnType<typeof createTextBlocks>) {
 	return blocks.find((block) => block.type === 'table') as
-		{ type: 'table'; headers: string[]; rows: string[][] } | undefined;
+		| { type: 'table'; headers: string[]; rows: string[][] }
+		| undefined;
 }
 
 function textContents(blocks: ReturnType<typeof createTextBlocks>): string[] {
@@ -834,7 +835,8 @@ describe('buildSlackTableBlocks', () => {
 		expect(blocks).not.toBeNull();
 
 		const tableBlock = blocks!.find((block) => block.type === 'data_table') as
-			{ type: 'data_table'; rows: { type: string; text: string }[][] } | undefined;
+			| { type: 'data_table'; rows: { type: string; text: string }[][] }
+			| undefined;
 		expect(tableBlock).toBeDefined();
 		expect(tableBlock!.rows).toEqual([
 			[
@@ -856,7 +858,8 @@ describe('buildSlackTableBlocks', () => {
 		const text = ['| region | count | note |', '|---|---|---|', '| EU | 3 |', '| US |  | x |'].join('\n');
 		const blocks = buildSlackTableBlocks(text) as AnyBlock[] | null;
 		const tableBlock = blocks?.find((block) => block.type === 'data_table') as
-			{ rows: { type: string; text: string }[][] } | undefined;
+			| { rows: { type: string; text: string }[][] }
+			| undefined;
 		const cells = tableBlock?.rows.flat() ?? [];
 		expect(cells.length).toBe(9);
 		expect(cells.every((cell) => cell.text.trim().length > 0)).toBe(true);
@@ -868,7 +871,8 @@ describe('buildSlackTableBlocks', () => {
 
 		const blocks = buildSlackTableBlocks(text) as AnyBlock[] | null;
 		const tableBlock = blocks?.find((block) => block.type === 'data_table') as
-			{ rows: { type: string; text: string }[][] } | undefined;
+			| { rows: { type: string; text: string }[][] }
+			| undefined;
 		expect(tableBlock).toBeDefined();
 
 		const totalChars = tableBlock!.rows.reduce(

@@ -14,7 +14,9 @@ export const CLASSIC_STORY_FILE = 'story.md';
 export const STORY_LIBRARY_READ_ONLY = `stories in /${STORY_LIBRARY_MOUNT} are read-only. To build on one, create a new story in this conversation.`;
 
 export type StoryLibraryPath =
-	{ kind: 'root' } | { kind: 'story'; storyId: string } | { kind: 'file'; storyId: string; filePath: string };
+	| { kind: 'root' }
+	| { kind: 'story'; storyId: string }
+	| { kind: 'file'; storyId: string; filePath: string };
 
 /** True when a virtual path addresses the story library: `/story-library` or anything below it. */
 export const isStoryLibraryPath = (virtualPath: string | undefined | null): boolean => {

@@ -499,7 +499,8 @@ export interface ChoroplethLegendClass {
 }
 
 export type ChoroplethLegendModel =
-	{ kind: 'gradient'; ticks: ChoroplethLegendTick[] } | { kind: 'classes'; classes: ChoroplethLegendClass[] };
+	| { kind: 'gradient'; ticks: ChoroplethLegendTick[] }
+	| { kind: 'classes'; classes: ChoroplethLegendClass[] };
 
 export function buildChoroplethScale(
 	entries: ChoroplethEntry[],

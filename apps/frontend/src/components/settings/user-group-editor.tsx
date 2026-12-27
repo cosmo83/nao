@@ -120,7 +120,15 @@ export interface UserGroupEditorGroup {
 }
 
 export type UserGroupEditorTab =
-	'features' | 'llm-access' | 'context' | 'mcp' | 'skills' | 'folders' | 'budget' | 'advanced' | 'sso';
+	| 'features'
+	| 'llm-access'
+	| 'context'
+	| 'mcp'
+	| 'skills'
+	| 'folders'
+	| 'budget'
+	| 'advanced'
+	| 'sso';
 
 const LOCAL_SETTINGS_TABS: UserGroupEditorTab[] = ['llm-access', 'folders', 'budget'];
 

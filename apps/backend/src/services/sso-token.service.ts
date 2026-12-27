@@ -6,7 +6,9 @@ import { env } from '../env';
 import * as accountQueries from '../queries/account.queries';
 
 export type DecodedIdTokenClaims =
-	{ status: 'no-token' } | { status: 'undecodable' } | { status: 'decoded'; claims: Record<string, unknown> };
+	| { status: 'no-token' }
+	| { status: 'undecodable' }
+	| { status: 'decoded'; claims: Record<string, unknown> };
 
 export type VerifiedIdTokenClaims =
 	| { status: 'no-token' }

@@ -483,7 +483,10 @@ function renderViewer({
 	hasMarkdownSourceViews?: boolean;
 	onDraftChange?: (path: string, content: string) => void;
 	rulesPreviewGroups?:
-		typeof groups | { status: 'ready'; enforced: false; groups: [] } | { status: 'loading' } | { status: 'error' };
+		| typeof groups
+		| { status: 'ready'; enforced: false; groups: [] }
+		| { status: 'loading' }
+		| { status: 'error' };
 }) {
 	render(
 		<FileViewer

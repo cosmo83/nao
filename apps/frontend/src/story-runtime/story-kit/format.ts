@@ -20,7 +20,8 @@ export function formatNumber(value: unknown, options: FormatOptions = {}): strin
 
 /** Maps the kit's format shorthand onto the value format classic charts use, so both render numbers alike. */
 export function toChartValueFormat({ format, currency = 'USD', decimals }: FormatOptions = {}):
-	displayChart.ValueFormat | undefined {
+	| displayChart.ValueFormat
+	| undefined {
 	if (format === undefined && decimals === undefined) {
 		return undefined;
 	}

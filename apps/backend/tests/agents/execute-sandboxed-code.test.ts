@@ -261,11 +261,13 @@ describe('execute_sandboxed_code data files', () => {
 describe('execute_sandboxed_code secrets', () => {
 	beforeEach(() => {
 		sandbox.resolveSecrets.mockResolvedValue([{ name: 'OPENWEATHER_API_KEY', value: SECRET_VALUE }]);
-		sandbox.codeExec.mockImplementation(async (_box, _command, args: string[]): Promise<ExecResult> => ({
-			stdout: `out ${SECRET_VALUE} ${args[1]}`,
-			stderr: `err ${SECRET_VALUE}`,
-			exitCode: 0,
-		}));
+		sandbox.codeExec.mockImplementation(
+			async (_box, _command, args: string[]): Promise<ExecResult> => ({
+				stdout: `out ${SECRET_VALUE} ${args[1]}`,
+				stderr: `err ${SECRET_VALUE}`,
+				exitCode: 0,
+			}),
+		);
 	});
 
 	it('passes the user secrets as environment variables to the python interpreter', async () => {
@@ -327,11 +329,13 @@ function runSandbox(
 }
 
 function onCodeRun(runCode: (code: string) => string | Promise<string>): void {
-	sandbox.codeExec.mockImplementation(async (_box, _command, args: string[]): Promise<ExecResult> => ({
-		stdout: await runCode(args[1]),
-		stderr: '',
-		exitCode: 0,
-	}));
+	sandbox.codeExec.mockImplementation(
+		async (_box, _command, args: string[]): Promise<ExecResult> => ({
+			stdout: await runCode(args[1]),
+			stderr: '',
+			exitCode: 0,
+		}),
+	);
 }
 
 function executedCode(): string[] {

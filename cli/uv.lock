@@ -18,7 +18,7 @@ resolution-markers = [
 ]
 
 [options]
-exclude-newer = "2026-12-24T05:16:28.628128Z"
+exclude-newer = "2026-12-25T06:42:26.957516Z"
 exclude-newer-span = "P2D"
 
 [[package]]
@@ -4030,6 +4030,8 @@ all = [
     { name = "openai" },
     { name = "paramiko" },
     { name = "redshift-connector" },
+    { name = "sap-ai-sdk-gen", version = "7.5.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "sap-ai-sdk-gen", version = "7.6.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "snowflake-connector-python", version = "4.8.0", source = { registry = "https://pypi.org/simple" }, extra = ["secure-local-storage"], marker = "python_full_version < '3.11'" },
     { name = "snowflake-connector-python", version = "4.8.1", source = { registry = "https://pypi.org/simple" }, extra = ["secure-local-storage"], marker = "python_full_version >= '3.11'" },
     { name = "sshtunnel" },
@@ -4056,6 +4058,8 @@ all-llms = [
     { name = "mistralai" },
     { name = "ollama" },
     { name = "openai" },
+    { name = "sap-ai-sdk-gen", version = "7.5.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "sap-ai-sdk-gen", version = "7.6.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
 ]
 anthropic = [
     { name = "anthropic" },
@@ -4207,7 +4211,7 @@ requires-dist = [
     { name = "mistralai", marker = "extra == 'mistral'", specifier = ">=1.11.1,<2.0.0" },
     { name = "mysql-connector-python", marker = "extra == 'starrocks'", specifier = "==9.5.0" },
     { name = "nao-core", extras = ["all-databases", "all-llms", "notion", "confluence", "semantic-layer", "aws-secrets", "k8s-secrets", "dbt-charts"], marker = "extra == 'all'" },
-    { name = "nao-core", extras = ["openai", "anthropic", "mistral", "gemini", "ollama"], marker = "extra == 'all-llms'" },
+    { name = "nao-core", extras = ["openai", "anthropic", "mistral", "gemini", "ollama", "aicore"], marker = "extra == 'all-llms'" },
     { name = "nao-core", extras = ["postgres", "bigquery", "snowflake", "duckdb", "clickhouse", "databricks", "mysql", "oracle", "mssql", "athena", "trino", "redshift", "fabric", "starrocks"], marker = "extra == 'all-databases'" },
     { name = "notion-client", marker = "extra == 'notion'", specifier = ">=3.1.0,<4" },
     { name = "notion2md", marker = "extra == 'notion'", specifier = ">=2.9.0,<3" },

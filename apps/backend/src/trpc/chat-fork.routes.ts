@@ -109,8 +109,9 @@ export const chatForkRoutes = {
 	}),
 
 	/** A quick question about a shared chat: a fork of it, kept out of the chat history. */
-	askSharedChat: sharedChatQuestionProcedure.mutation(async ({ input, ctx }): Promise<{ chatId: string }> =>
-		forkSharedChat(ctx.share, input.selection, ctx.user.id, 'question'),
+	askSharedChat: sharedChatQuestionProcedure.mutation(
+		async ({ input, ctx }): Promise<{ chatId: string }> =>
+			forkSharedChat(ctx.share, input.selection, ctx.user.id, 'question'),
 	),
 
 	listSharedChatQuickQuestions: resolvedSharedChatProcedure.query(async ({ ctx }) =>

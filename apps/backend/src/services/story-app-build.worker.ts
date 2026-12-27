@@ -30,7 +30,8 @@ interface BuildLog {
 }
 
 export type StoryBuildResponse =
-	{ ok: true; bundle: string; pageShell: string | null } | { ok: false; diagnostics: StoryBuildDiagnostic[] };
+	| { ok: true; bundle: string; pageShell: string | null }
+	| { ok: false; diagnostics: StoryBuildDiagnostic[] };
 
 export async function storyBuildWorker(): Promise<void> {
 	const NAMESPACE = 'story';

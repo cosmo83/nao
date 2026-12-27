@@ -56,14 +56,16 @@ export async function getAssetAudience(asset: AudienceAsset, now = new Date()): 
 		days: currentDays,
 		daily: byType((type) => (type === 'page_view' ? sessionsByDay : countOn(type, currentDays))),
 		activity: [
-			...currentSessions.map((session): AudienceActivity => ({
-				actorUserId: session.actorUserId,
-				actorName: session.actorName,
-				type: 'page_view',
-				count: 1,
-				lastAt: session.timestamp,
-				durationMs: session.durationMs,
-			})),
+			...currentSessions.map(
+				(session): AudienceActivity => ({
+					actorUserId: session.actorUserId,
+					actorName: session.actorName,
+					type: 'page_view',
+					count: 1,
+					lastAt: session.timestamp,
+					durationMs: session.durationMs,
+				}),
+			),
 			...activity.flatMap((row): AudienceActivity[] =>
 				row.lastAt && isAudienceEventType(row.type)
 					? [
