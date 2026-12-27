@@ -126,6 +126,7 @@ def _detect_abap_odbc_driver() -> str:
 
     # Common installation paths
     possible_paths: list[Path] = [
+        Path("/opt/sap/odbc/ODBC_driver_for_ABAP.so"),
         Path.home() / "ODBC_driver_for_ABAP" / "ODBC_driver_for_ABAP.dylib",
         Path.home() / "ODBC_driver_for_ABAP" / "ODBC_driver_for_ABAP.so",
         Path("/usr/local/lib/ODBC_driver_for_ABAP.dylib"),
@@ -159,6 +160,7 @@ def _detect_sap_crypto_library(driver_path: str | None = None) -> str | None:
 
     candidates.extend(
         [
+            Path("/opt/sap/odbc/libsapcrypto.so"),
             Path.home() / "ODBC_driver_for_ABAP" / "libsapcrypto.dylib",
             Path.home() / "ODBC_driver_for_ABAP" / "libsapcrypto.so",
             Path("/usr/local/lib/libsapcrypto.dylib"),

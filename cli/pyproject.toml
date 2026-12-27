@@ -108,7 +108,7 @@ k8s-secrets = ["kubernetes>=29.0.0"]
 all-databases = [
     "nao-core[postgres,bigquery,snowflake,duckdb,clickhouse,databricks,mysql,oracle,mssql,athena,trino,redshift,fabric,starrocks]",
 ]
-all-llms = ["nao-core[openai,anthropic,mistral,gemini,ollama]"]
+all-llms = ["nao-core[openai,anthropic,mistral,gemini,ollama,aicore]"]
 all = ["nao-core[all-databases,all-llms,notion,confluence,semantic-layer,aws-secrets,k8s-secrets,dbt-charts]"]
 dev = ["pytest>=9.0.2", "pytest-cov", "pytest-timeout>=2.3.0"]
 

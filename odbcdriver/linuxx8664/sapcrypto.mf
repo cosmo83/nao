@@ -1,0 +1,7 @@
+keyname: SAPCRYPTO
+keyvendor: sap.com
+keylocation: SAP SE
+
+version: 8.6.7
+patch number: 8607
+os: linuxx86_64

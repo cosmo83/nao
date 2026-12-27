@@ -50,7 +50,7 @@ COPY apps/backend ./apps/backend
 COPY apps/shared ./apps/shared
 
 WORKDIR /app/apps/frontend
-RUN npx vite build
+RUN NODE_OPTIONS=--max-old-space-size=4096 npx vite build
 
 # =============================================================================
 # STAGE 5: Python/FastAPI dependencies, then the nao-core package on top
@@ -119,7 +119,30 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     openssh-client \
     supervisor \
     unixodbc \
+    unixodbc-dev \
     && rm -rf /var/lib/apt/lists/*
+
+# Copy the architecture-matching SAP ODBC Driver for ABAP.
+ARG TARGETARCH
+RUN --mount=type=bind,source=odbcdriver,target=/tmp/odbcdriver \
+    set -e; \
+    mkdir -p /opt/sap/odbc; \
+    case "$TARGETARCH" in \
+        amd64) \
+            cp -a /tmp/odbcdriver/linuxx8664/. /opt/sap/odbc/ \
+            && chmod 755 /opt/sap/odbc/*.so /opt/sap/odbc/sapgenpse 2>/dev/null || true \
+            && echo "Installed SAP ODBC driver (linuxx8664) into /opt/sap/odbc" \
+            ;; \
+        arm64) \
+            cp -a /tmp/odbcdriver/macarm64/. /opt/sap/odbc/ \
+            && chmod 755 /opt/sap/odbc/*.dylib /opt/sap/odbc/sapgenpse 2>/dev/null || true \
+            && echo "Installed SAP ODBC driver (macarm64) into /opt/sap/odbc" \
+            ;; \
+        *) \
+            echo "WARNING: No SAP ODBC driver configured for TARGETARCH=$TARGETARCH" \
+            ;; \
+    esac
+ENV LD_LIBRARY_PATH=/opt/sap/odbc
 
 # Copy Node.js and Bun binaries from the base stage
 COPY --from=base /usr/local/bin/node /usr/local/bin/node
